@@ -2,10 +2,25 @@
 
 Author: shane.davis@linkdigital.com.au
 
-Copyright 2016 Datashades 
+Copyright 2016-2017 Datashades 
 
 **Datashades OpsWorks Cookbook.**
 
+**Latest**
+
+March 2017
+
+This cookbook originally provisioned a GFS, SolrCloud CKAN stack to provide HA capabilities. What we found in practise on large data platforms is that
+neither of these services provided the robustness we were seeking, and if anything, just made the stack more complex and fragile.
+
+As a result we've switched back to the true and tested NFS,Solr combination that have been rock solid over the years. Technically there is a single point
+of failure, but this is overcome by using AWS Elastic File Store in regions it's supported. On the whole, we've had very few NFS/Solr failures. On that
+basis it's a reasonably safe approach even for sites that need good availability.
+
+Provisioning in this version is substainally better. An optional Drupal layer has been provided to allow a CMS based frontend for the data platform.
+The detailed documentation within this wiki will provide in-depth information on using the cookbook, and the CloudFormation templates that make the stack a near
+single click deployment.
+ 
 **Features:**
 
 * Single click Enterprise grade CKAN deployment
@@ -29,10 +44,3 @@ arguely more "Redmond" approach of lets try to cater for everyone, and in so doi
 In far more practical terms, keeping things as simple as possible makes them far more readable, adaptable and maintainable over the long term.
 I fully accept more than a few might totally disagree with this approach, but that's why we build and improve.
 
-**IMPORTANT**
-
-This is a somewhat premature release with known issues we're working on. Based on the numerous issues discussed in 
-the CKAN dev mailing list (https://lists.okfn.org/mailman/listinfo/ckan-dev) however, we felt the recipes even as they are serve a higher good
-to the community as an extra reference, than sitting in our private repo.
-
-Our hope and expectation is that it benefits the wider Public Data community and progresses the Open Data ideal.

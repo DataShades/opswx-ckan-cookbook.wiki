@@ -1,6 +1,6 @@
 This is a general guide to the kinds of things that can go wrong, and how to solve them.
 
-# DNS Related issues
+# GFS/SolrCloud DNS Related issues
 
 For the cluster (GFS/Zookeeper/Solr) nodes in particular, the sequence in which nodes are provisioned, and how they determine what node they are in the sequence is slightly fragile.
 Two key concepts to understand here is how nodes identify themselves, and how they determine whether their peers are online.
@@ -11,3 +11,8 @@ Under normal operation, nodes delete their associated DNS records when they're s
 On initial setups the problem can be overcome by deleting DNS records, deleting the problem instances, as they will have the wrong node id, and starting the deployment over.
 
 In established setups manual intervention is probably the best remedy. Simply identifying where the error is, and manually running that aspect of the setup. Once a cluster is provisioned, this is rarely if ever required.
+
+# Manual instance provisioning
+
+If you're creating instances manually for this stack, you need to fully provison NFS and Solr before creating any web nodes. If you stop the stack, you
+need to restart in this order as well. NFS/Solr instance first, then web nodes once the "service" node is fully online and DNS resolving.
