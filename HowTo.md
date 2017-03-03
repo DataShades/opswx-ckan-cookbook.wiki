@@ -12,7 +12,7 @@ From the AWS CloudFormation console, create a new stack, and upload the template
 
 ## VPC Stack Parameters
 
-Detailed explanations of the following parameters are provided in VPC Stack Paramater Details.
+Detailed explanations of the following parameters are provided in VPC Stack Parameter Details.
 
 **VPCPrefix**:  
 A simple identifier for all resources belonging to this stack. EG: CKAN would name your dev VPC DEV-CKAN-VPC
@@ -51,7 +51,7 @@ Repo branch to check cookbook out from.
 
 ###OpsWorks Stack Details
 **CreateServiceRole**:  
-Whether or not to create an OpsWorks Service Role speficically for this stack (recommended yes)
+Whether or not to create an OpsWorks Service Role specifically for this stack (recommended yes)
 
 **StackVersion**:  
 Select whether the stack is dev, uat, prod or preprod.
@@ -76,14 +76,14 @@ afterwards using the default extensions template.
 S3 Bucket location where CloudFormation template for CKAN extensions reside. (Default value recommended)
 
 **NFSEC2Size**:  
-Preferred instance size for NFS instance. Small is fine for preprod. Mediums are usually sufficent for most Production stacks.
+Preferred instance size for NFS instance. Small is fine for preprod. Mediums are usually sufficient for most Production stacks.
 
 **WebEC2Size**:  
-Preferred instance size for Web instances. Small is fine for preprod. Mediums are usually sufficent for most Production stacks. 
+Preferred instance size for Web instances. Small is fine for preprod. Mediums are usually sufficient for most Production stacks. 
 Large is recommended for stacks likely to have high request counts or heavy traffic.
 
 **RDSSize**:  
-Preferred instance size for RDS instance. Small is fine for preprod. Mediums are usually sufficent for most Production stacks.
+Preferred instance size for RDS instance. Small is fine for preprod. Mediums are usually sufficient for most Production stacks.
 
 **DefaultEC2Key**:  
 An AWS EC2 key that will always permit ssh access to instances as the ec2-user.
@@ -92,7 +92,7 @@ An AWS EC2 key that will always permit ssh access to instances as the ec2-user.
 The linux group admin users should belong to. 
 
 **AdminPubKeyBucket**:  
-An S3 bucket location that contains the public keys of your sysadmins. Read the detailed parameter notes for an indepth description.
+An S3 bucket location that contains the public keys of your sysadmins. Read the detailed parameter notes for an in-depth description.
 
 **StackVPC**:  
 The VPC that the OpsWorks stack instances should be provisioned in.
@@ -171,7 +171,7 @@ The Drupal CKAN template additionally provisions:
 * Drupal DB Layer
 * Drupal Web Layer
 
-If you elected to provisoned instances, which is a good idea for first builds, then:
+If you elected to provisioned instances, which is a good idea for first builds, then:
 
 * 1 x Service instance that belongs to the NFS, Solr and Redis layers. For Drupal it will also belong to the Drupal DB layer
 * 1 x Web instance that belongs to the CKAN Web Layer, and Drupal Web layer if the Drupal template was used.

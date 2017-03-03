@@ -14,5 +14,5 @@ In established setups manual intervention is probably the best remedy. Simply id
 
 # Manual instance provisioning
 
-If you're creating instances manually for this stack, you need to fully provison NFS and Solr before creating any web nodes. If you stop the stack, you
+If you're creating instances manually for this stack, you need to fully provision NFS and Solr before creating any web nodes. If you stop the stack, you
 need to restart in this order as well. NFS/Solr instance first, then web nodes once the "service" node is fully online and DNS resolving.
