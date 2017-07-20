@@ -8,6 +8,14 @@ Copyright 2016-2017 Datashades
 
 **Latest**
 
+July 2017
+
+With the availability of AWS Elastic File Store (EFS), NFS has been replaced in v1.2.0 with EFS. With this change in place, it's technically possible to run Solr on the web nodes, with one active node, using Route53, and several passive nodes. Likewise redis could be replaced with AWS redis, or simply moved to the web nodes so a service node isn't required at all.
+
+One issue with AWS Health checks, for Route53 in particular, is that the check point must be publicly accessible for health checks to work. The required solution to maintain security is to create a custom health check so Solr can stay behind the firewall, and still provide health checks for fail over.
+
+Another recommendation for the stack is using CloudFormation cross references, introduced late 2016, instead of nesting. This could also lead to simpler templates that can be layered.  
+
 March 2017
 
 This cookbook originally provisioned a GFS, SolrCloud CKAN stack to provide HA capabilities. What we found in practise on large data platforms is that
